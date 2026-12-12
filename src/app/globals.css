@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-wall: #e6e7e3;
+  --color-counter: #d3d5cf;
+  --color-counter-edge: #bdc0b9;
+  --color-paper: #f7f7f3;
+  --color-ink: #151515;
+  --color-ink-soft: #5d5f5a;
+  --color-thermal: #d3242c;
+  --color-rule: #cfd0ca;
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+html {
+  background: var(--color-counter);
+  color: var(--color-ink);
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  font-feature-settings: "tnum" 1;
+}
+
+::selection {
+  background: var(--color-thermal);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-thermal);
+  outline-offset: 2px;
+}
+
+/* Thermal paper with torn, zigzag edges top and bottom. */
+.paper {
+  position: relative;
+  background: var(--color-paper);
+}
+.paper::before,
+.paper::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 7px;
+  background-size: 12px 7px;
+  background-repeat: repeat-x;
+}
+.paper::before {
+  top: -6px;
+  background-image: conic-gradient(from 135deg at 50% 0%, var(--color-paper) 90deg, transparent 0);
+  background-position: 0 1px;
+}
+.paper::after {
+  bottom: -6px;
+  background-image: conic-gradient(from -45deg at 50% 100%, var(--color-paper) 90deg, transparent 0);
+  background-position: 0 -1px;
+}
+
+/* A ticket line feeding out of the printer: two hard steps, no easing. */
+@keyframes feed {
+  from {
+    clip-path: inset(0 0 100% 0);
+    transform: translateY(-5px);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+    transform: none;
+  }
+}
+.feed {
+  animation: feed 140ms steps(2, end);
+}
+@media (prefers-reduced-motion: reduce) {
+  .feed {
+    animation: none;
+  }
+}
+
+/* Range slider drawn in ink: a hairline track and a square thumb. */
+input[type="range"] {
+  appearance: none;
+  background: transparent;
+  height: 28px;
+  width: 100%;
+  cursor: pointer;
+}
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 2px;
+  background: var(--color-ink);
+}
+input[type="range"]::-moz-range-track {
+  height: 2px;
+  background: var(--color-ink);
+}
+input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  margin-top: -8px;
+  background: var(--color-ink);
+  border: 3px solid var(--color-paper);
+  outline: 1px solid var(--color-ink);
+}
+input[type="range"]::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  background: var(--color-ink);
+  border: 3px solid var(--color-paper);
+  border-radius: 0;
+  outline: 1px solid var(--color-ink);
+}
+
+/* OrbitControls sets touch-action: none inline. Let vertical swipes scroll the page
+   on phones; sideways drags still turn the cup. */
+.cup-stage canvas {
+  touch-action: pan-y !important;
+}
